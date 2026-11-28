@@ -34,7 +34,7 @@ extern "C" {
 #define OBS_OUTPUT_MULTI_TRACK_AV (OBS_OUTPUT_MULTI_TRACK_AUDIO | OBS_OUTPUT_MULTI_TRACK_VIDEO)
 
 #define MAX_OUTPUT_AUDIO_ENCODERS 6
-#define MAX_OUTPUT_VIDEO_ENCODERS 6
+#define MAX_OUTPUT_VIDEO_ENCODERS 10
 
 struct encoder_packet;
 
@@ -85,6 +85,9 @@ struct obs_output_info {
 
 	/* required if OBS_OUTPUT_SERVICE */
 	const char *protocols;
+
+	/* raw audio callback for mixed monitoring outputs with low latency */
+	void (*raw_audio_monitoring)(void *data, struct audio_data *frames);
 };
 
 EXPORT void obs_register_output_s(const struct obs_output_info *info, size_t size);
